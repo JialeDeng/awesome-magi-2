@@ -37,7 +37,7 @@ Sand AI 音视频生成模型资源索引，收录底模、量化权重、LoRA�
 
 <a id="recent"></a>
 
-## ▓ 近期收录
+## `00:01` 近期收录
 
 - **少步蒸馏**　[DMD2 v3 和 v4](#turbo) 面向 482B 正式版。测试 720p 前先检查跳层设置。
 - **角色复用**　[RefMods](#refmods) 保存编码后的角色参考，可跨镜头调用。
@@ -46,11 +46,11 @@ Sand AI 音视频生成模型资源索引，收录底模、量化权重、LoRA�
 
 <a id="models"></a>
 
-## ▓ 模型
+## `00:02` 模型
 
 <a id="checkpoints"></a>
 
-### ▣ 底模
+### 底模
 
 | 版本 | 总参数 / 每个 token 激活参数 | 加载说明 |
 |---|---|---|
@@ -61,7 +61,7 @@ Sand AI 音视频生成模型资源索引，收录底模、量化权重、LoRA�
 
 <a id="variants"></a>
 
-### ▣ 社区衍生版本
+### 社区衍生版本
 
 下面的项目沿用 MAGI-2 权重。选 LoRA 或比较步数时，要分清底模、精度和采样流程。
 
@@ -73,7 +73,7 @@ Sand AI 音视频生成模型资源索引，收录底模、量化权重、LoRA�
 
 <a id="quants"></a>
 
-### ▣ 量化模型
+### 量化模型
 
 下表标注的是磁盘文件大小。运行时还需要给计算缓冲区、编码器、编解码器和主机内存留出空间。优先选用同一行的加载器。[Hugging Face 量化列表](https://huggingface.co/models?other=base_model%3Aquantized%3Asand-ai%2FMAGI-2)。
 
@@ -92,7 +92,7 @@ Sand AI 音视频生成模型资源索引，收录底模、量化权重、LoRA�
 
 <a id="components"></a>
 
-## ▓ 文本编码器与音视频组件
+## `00:03` 文本编码器与音视频组件
 
 | 组件 | 在 482B 管线中的作用 |
 |---|---|
@@ -103,11 +103,11 @@ Sand AI 音视频生成模型资源索引，收录底模、量化权重、LoRA�
 
 <a id="lora"></a>
 
-## ▓ LoRA 与角色参考
+## `00:04` LoRA 与角色参考
 
 <a id="turbo"></a>
 
-### ▣ 加速 LoRA · 482B
+### 加速 LoRA · 482B
 
 [Alissonerdx 的 DMD2 指南](https://github.com/alisson-anjos/MAGI-2-ComfyUI/blob/main/DISTILL_LORAS.md)覆盖文生视频、图生视频和参考生视频。以下均为实验性适配器。作者主要使用 QTIP 2-bit 或 W4A8，更换量化格式时需要确认加载器的权重映射。
 
@@ -120,20 +120,20 @@ Sand AI 音视频生成模型资源索引，收录底模、量化权重、LoRA�
 
 <a id="preview"></a>
 
-### ▣ Preview 适配器 · 仅限 114B
+### Preview 适配器 · 仅限 114B
 
 - [feifeibear · Preview Distill LoRA](https://huggingface.co/feifeibear/MAGI-2-Preview-Distill-LoRA) — 实验性 8 NFE 蒸馏适配器，模型卡指定了 Preview 底模版本。
 - [gc558 · F1 Distill & RL](https://huggingface.co/gc558/MAGI-2-preview-F1-Distill-RL-LoRAs) — 包含 DMD2、Flow-GRPO 等训练阶段，按模型卡选择适配器组合。
 
 <a id="refmods"></a>
 
-### ▣ RefMods
+### RefMods
 
 [Hearmeman24 的 RefMods](https://github.com/Hearmeman24/MAGI-2-RefMods) 将角色图片预编码并保存，可调节强度。复用角色时无需训练 LoRA。文件格式仍在迭代，请保留原图以便重新编码。[工作流示例](https://github.com/Hearmeman24/MAGI-2-RefMods/tree/main/example_workflows)。
 
 <a id="nodes"></a>
 
-## ▓ ComfyUI 节点
+## `00:05` ComfyUI 节点
 
 | 项目 | 适用场景 |
 |---|---|
@@ -146,7 +146,7 @@ Sand AI 音视频生成模型资源索引，收录底模、量化权重、LoRA�
 
 <a id="workflows"></a>
 
-### ▣ 工作流文件
+### 工作流文件
 
 先安装对应节点包。打开 JSON 链接，下载原始文件并拖入 ComfyUI，替换示例路径并检查模型选择框。
 
@@ -158,7 +158,7 @@ Sand AI 音视频生成模型资源索引，收录底模、量化权重、LoRA�
 
 <a id="prompts"></a>
 
-## ▓ 提示词写法与示例
+## `00:06` 提示词写法与示例
 
 - **Sand AI** · [Prompt guide](https://sand.ai/resource/magi-2-prompt-guide/) · [MAGI Skills](https://github.com/SandAI-org/magi-skills) · [English examples](https://github.com/SandAI-org/magi-skills/blob/main/skills/magi2-prompt-guide-skill/references/examples.en.md) · [中文示例](https://github.com/SandAI-org/magi-skills/blob/main/skills/magi2-prompt-guide-skill/references/examples.zh-CN.md)
 - **本地推理**　[参考素材格式](https://github.com/SandAI-org/MAGI-2#references) · [T2V 改写指令](https://github.com/SandAI-org/MAGI-2/blob/main/inference/prompt_enhancement/prompts/t2v.md) · [I2V 改写指令](https://github.com/SandAI-org/MAGI-2/blob/main/inference/prompt_enhancement/prompts/i2v.md)
@@ -172,7 +172,7 @@ R2V 按**素材组顺序**分配编号，视频与原声可以合为一组。官
 
 <a id="inference"></a>
 
-## ▓ 推理加速与基准测试
+## `00:07` 推理加速与基准测试
 
 | 项目 | 关注点 |
 |---|---|

@@ -37,7 +37,7 @@ A field guide to Sand AI’s audio-video models, community weights, LoRAs, promp
 
 <a id="recent"></a>
 
-## ▓ Recent additions
+## `00:01` Recent additions
 
 - **Fewer denoising steps** · [DMD2 v3 and v4](#turbo) target the full 482B model. Check the layer exclusions before trying 720p.
 - **Reusable characters** · [RefMods](#refmods) save encoded references for repeated shots.
@@ -46,11 +46,11 @@ A field guide to Sand AI’s audio-video models, community weights, LoRAs, promp
 
 <a id="models"></a>
 
-## ▓ Models
+## `00:02` Models
 
 <a id="checkpoints"></a>
 
-### ▣ Checkpoints
+### Checkpoints
 
 | Release | Total / active per token | What to load |
 |---|---|---|
@@ -61,7 +61,7 @@ A field guide to Sand AI’s audio-video models, community weights, LoRAs, promp
 
 <a id="variants"></a>
 
-### ▣ Community variants
+### Community variants
 
 These projects reuse MAGI-2 weights. The distinction matters when choosing an adapter or comparing step counts.
 
@@ -73,7 +73,7 @@ These projects reuse MAGI-2 weights. The distinction matters when choosing an ad
 
 <a id="quants"></a>
 
-### ▣ Quantized models
+### Quantized models
 
 Sizes below describe files on disk. Account separately for runtime buffers, the encoder, codecs and host memory. Start with the loader listed in the same row. [More quantizations on Hugging Face](https://huggingface.co/models?other=base_model%3Aquantized%3Asand-ai%2FMAGI-2).
 
@@ -92,7 +92,7 @@ Sizes below describe files on disk. Account separately for runtime buffers, the 
 
 <a id="components"></a>
 
-## ▓ Text encoders and codecs
+## `00:03` Text encoders and codecs
 
 | Component | Role in the 482B pipeline |
 |---|---|
@@ -103,11 +103,11 @@ Sizes below describe files on disk. Account separately for runtime buffers, the 
 
 <a id="lora"></a>
 
-## ▓ LoRAs and character references
+## `00:04` LoRAs and character references
 
 <a id="turbo"></a>
 
-### ▣ Acceleration LoRAs · 482B
+### Acceleration LoRAs · 482B
 
 [Alissonerdx’s DMD2 guide](https://github.com/alisson-anjos/MAGI-2-ComfyUI/blob/main/DISTILL_LORAS.md) covers T2V, I2V and R2V. These are experimental adapters. The author’s primary configurations use QTIP 2-bit or W4A8. Verify your loader’s key mapping when changing quantization formats.
 
@@ -120,20 +120,20 @@ Use strength **1.0**, Euler, `magi2_shifted`, video shift **7**, audio shift **3
 
 <a id="preview"></a>
 
-### ▣ Preview adapters · 114B only
+### Preview adapters · 114B only
 
 - [feifeibear · Preview Distill LoRA](https://huggingface.co/feifeibear/MAGI-2-Preview-Distill-LoRA) — Experimental eight-evaluation adapter with a pinned Preview base revision.
 - [gc558 · F1 Distill & RL](https://huggingface.co/gc558/MAGI-2-preview-F1-Distill-RL-LoRAs) — Several training stages including DMD2 and Flow-GRPO. Follow the model card for the adapter combination.
 
 <a id="refmods"></a>
 
-### ▣ RefMods
+### RefMods
 
 [Hearmeman24’s RefMods](https://github.com/Hearmeman24/MAGI-2-RefMods) store pre-encoded character pictures and expose a strength control. This lets you reuse an identity without training a LoRA. The format is experimental. Keep the original images so you can rebuild the file. [Examples](https://github.com/Hearmeman24/MAGI-2-RefMods/tree/main/example_workflows).
 
 <a id="nodes"></a>
 
-## ▓ ComfyUI nodes
+## `00:05` ComfyUI nodes
 
 | Project | Why use it |
 |---|---|
@@ -146,7 +146,7 @@ Use strength **1.0**, Euler, `magi2_shifted`, video shift **7**, audio shift **3
 
 <a id="workflows"></a>
 
-### ▣ Workflow files
+### Workflow files
 
 Install the corresponding node pack first. Open a JSON link, download the raw file, then drop it into ComfyUI. Replace example paths and check the model selectors.
 
@@ -158,7 +158,7 @@ Install the corresponding node pack first. Open a JSON link, download the raw fi
 
 <a id="prompts"></a>
 
-## ▓ Prompt guides and examples
+## `00:06` Prompt guides and examples
 
 - **Sand AI** · [Prompt guide](https://sand.ai/resource/magi-2-prompt-guide/) · [MAGI Skills](https://github.com/SandAI-org/magi-skills) · [English examples](https://github.com/SandAI-org/magi-skills/blob/main/skills/magi2-prompt-guide-skill/references/examples.en.md) · [中文示例](https://github.com/SandAI-org/magi-skills/blob/main/skills/magi2-prompt-guide-skill/references/examples.zh-CN.md)
 - **Local pipeline** · [Reference syntax](https://github.com/SandAI-org/MAGI-2#references) · [T2V enhancer](https://github.com/SandAI-org/MAGI-2/blob/main/inference/prompt_enhancement/prompts/t2v.md) · [I2V enhancer](https://github.com/SandAI-org/MAGI-2/blob/main/inference/prompt_enhancement/prompts/i2v.md)
@@ -172,7 +172,7 @@ For R2V, assign roles **in group order**. A video and its soundtrack can share o
 
 <a id="inference"></a>
 
-## ▓ Inference and benchmarks
+## `00:07` Inference and benchmarks
 
 | Project | What to check |
 |---|---|
