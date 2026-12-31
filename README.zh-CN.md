@@ -6,7 +6,7 @@ Sand AI 音视频生成模型资源索引，收录底模、量化权重、LoRA�
 
 [![Sand AI](https://img.shields.io/badge/Sand_AI-MAGI--2-151827?style=for-the-badge)](https://github.com/SandAI-org/MAGI-2) [![Weights](https://img.shields.io/badge/Hugging_Face-Weights-FFD21E?style=for-the-badge)](https://huggingface.co/collections/sand-ai/magi-2) [![Workflows](https://img.shields.io/badge/ComfyUI-Workflows-4169E1?style=for-the-badge)](#workflows)
 
-[English](README.md) · **简体中文** · 2026-12-30 复核
+[English](README.md) · **简体中文** · 2026-12-31 复核
 
 </div>
 
@@ -42,6 +42,8 @@ Sand AI 音视频生成模型资源索引，收录底模、量化权重、LoRA�
 - **少步蒸馏**　[DMD2 v3 和 v4](#turbo) 面向 482B 正式版。测试 720p 前先检查跳层设置。
 - **角色复用**　[RefMods](#refmods) 保存编码后的角色参考，可跨镜头调用。
 - **单卡实验**　[SwiGLU-535](https://huggingface.co/mesmertech/MAGI-2-SwiGLU-535) 为专家网络的不同投影分配不同位宽。[Atomic](https://github.com/AtomicBot-ai/ComfyUI-MAGI2-Atomic) 将多条视频的专家计算合批。
+- **更小的单卡版本**　[SN-QTIP-LDLQ-258](https://huggingface.co/mesmertech/MAGI-2-SN-QTIP-LDLQ-258) 体积为 144.8 GiB；Wrapper 报告单张 RTX 5090 生成 5 秒 480p/25 fps 视频耗时 19 分 30 秒。这是上游基准，不代表独立复测。
+- **硬件覆盖**　[MAGI-2-ComfyUI](https://github.com/alisson-anjos/MAGI-2-ComfyUI/blob/main/docs/YOUR_PC.md#amd-cards-experimental) 新增基础 AMD/ROCm 实验性支持，已在 RX 6800（16 GB）上测试 QTIP-1.5-Mix。
 - **服务端推理**　[Cache-DiT 与 Sol-Attention](#inference) 分别减少视频计算步数和长序列注意力开销。
 
 <a id="models"></a>
@@ -79,11 +81,12 @@ Sand AI 音视频生成模型资源索引，收录底模、量化权重、LoRA�
 
 | 权重 | 格式 / 大小 | 加载器与说明 |
 |---|---|---|
-| [mesmertech INT8](https://huggingface.co/mesmertech/MAGI-2-INT8-ConvRot) | INT8 ConvRot · 485.84 GB | [Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper) · 这五个 Mesmer 版本中体积最大。 |
+| [mesmertech INT8](https://huggingface.co/mesmertech/MAGI-2-INT8-ConvRot) | INT8 ConvRot · 485.84 GB | [Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper) · 所列 Mesmer 版本中体积最大。 |
 | [mesmertech INT4](https://huggingface.co/mesmertech/MAGI-2-INT4-ConvRot) | INT4 ConvRot · 244.85 GB | [Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper) · 选择 INT4 工作流。 |
 | [mesmertech W4A8](https://huggingface.co/mesmertech/MAGI-2-W4A8-ConvRot) | W4A8 ConvRot · 274.98 GB | [Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper) · 4 位权重与 8 位激活。 |
 | [mesmertech NVFP4](https://huggingface.co/mesmertech/MAGI-2-NVFP4) | NVFP4 · 272.25 GB | [Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper) · [SGLang 配置](https://docs.sglang.io/cookbook/diffusion/SandAI/MAGI-2) |
 | [SwiGLU-535](https://huggingface.co/mesmertech/MAGI-2-SwiGLU-535) | ConvRot · 275.73 GB | [Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper) · 门控与上投影使用不同位宽。 |
+| [SN-QTIP-LDLQ-258](https://huggingface.co/mesmertech/MAGI-2-SN-QTIP-LDLQ-258) | 2.31 bpp · 144.8 GiB | [Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper) · 482B；上游 480p 基准使用单张 RTX 5090、NVMe 和 87.5 GiB 主机内存限额。 |
 | [RadixArk](https://huggingface.co/RadixArk/MAGI-2-INT4) | GPTQ INT4 | [SGLang](https://docs.sglang.io/cookbook/diffusion/SandAI/MAGI-2) · 按指南选择指定版本与子目录。 |
 | [Alissonerdx](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI) | QTIP 2-bit · 128 GiB / QTIP-1.5-Mix · 105 GiB | [MAGI-2-ComfyUI](https://github.com/alisson-anjos/MAGI-2-ComfyUI) · 按[硬件表](https://github.com/alisson-anjos/MAGI-2-ComfyUI/blob/main/docs/YOUR_PC.md)预留内存和硬盘空间。 |
 | [Mamad8](https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit) | 1 / 2 / 4 位专家 | [Mamad](https://github.com/mamad8c/ComfyUI-MAGI2-Mamad) · 多提示词共享 SSD 读取。 |
@@ -138,7 +141,7 @@ Sand AI 音视频生成模型资源索引，收录底模、量化权重、LoRA�
 | 项目 | 适用场景 |
 |---|---|
 | [alisson-anjos · MAGI-2-ComfyUI](https://github.com/alisson-anjos/MAGI-2-ComfyUI) | QTIP 与 W4A8、DMD2 加载、参考输入和[提示词指南](https://github.com/alisson-anjos/MAGI-2-ComfyUI/blob/main/docs/PROMPTS.md)。 |
-| [mesmerlord · MAGI2Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper) | 从 SSD 流式加载权重，按量化格式选工作流。[单卡实测](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper/blob/main/BENCHMARKS.md) |
+| [mesmerlord · MAGI2Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper) | 从 SSD 流式加载权重；main 支持 SN-QTIP-LDLQ-258，在兼容工作流中选择对应模型。[单卡实测](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper/blob/main/BENCHMARKS.md) |
 | [Hearmeman24 · HmAI](https://github.com/Hearmeman24/Magi2-ComfyUI-HmAI) | INT4 流式推理和 Triton 算子，可选 SageAttention。[作者实测](https://github.com/Hearmeman24/Magi2-ComfyUI-HmAI#speed) |
 | [darkshark9 · darkshark MAGI2](https://github.com/darkshark9/ComfyUI-darkshark-MAGI2) | 参考生视频模板，支持叠加兼容的 482B LoRA。 |
 | [ash-629 · R2V Boost](https://github.com/ash-629/ComfyUI-MAGI2-R2V-Boost) | 配合 Alisson 节点使用，针对多参考生成和 Windows NVMe 读取优化。 |
@@ -180,6 +183,7 @@ R2V 按**素材组顺序**分配编号，视频与原声可以合为一组。官
 | [vLLM-Omni](https://github.com/vllm-project/vllm-omni) · [MAGI-2 实测](https://vllm.ai/blog/2026-12-29-magi2-day0) | 分别对比多参考、首帧和纯文本请求。注意区分注意力算子加速比和整条视频耗时。 |
 | [hibalos · 单卡基准](https://github.com/hibalos/magi2-single-gpu-bench) | 可查询硬件和操作系统设置的单卡实验。 |
 | [SGLang + Miles](https://www.lmsys.org/blog/2026-12-29-magi-2-day0-support/) | 训练资料，涉及逐专家 LoRA 和音视频联合采样。 |
+| [Wrapper 多卡分支](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper/tree/feat/multi-gpu-parallel) | Linux 下的 2/4/8 张 NVIDIA GPU 实验性并行推理，独立于 `main`；核对分支专用量化格式与内存要求。 |
 
 **对照方法**　固定底模、输入顺序、时长、分辨率、帧率和种子。冷启动和预热后生成分别计时。除耗时外，一并核对运动主体、纹理、对白内容和音画同步。
 

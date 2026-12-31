@@ -6,7 +6,7 @@ A field guide to Sand AI’s audio-video models, community weights, LoRAs, promp
 
 [![Sand AI](https://img.shields.io/badge/Sand_AI-MAGI--2-151827?style=for-the-badge)](https://github.com/SandAI-org/MAGI-2) [![Weights](https://img.shields.io/badge/Hugging_Face-Weights-FFD21E?style=for-the-badge)](https://huggingface.co/collections/sand-ai/magi-2) [![Workflows](https://img.shields.io/badge/ComfyUI-Workflows-4169E1?style=for-the-badge)](#workflows)
 
-**English** · [简体中文](README.zh-CN.md) · Reviewed 2026-12-30
+**English** · [简体中文](README.zh-CN.md) · Reviewed 2026-12-31
 
 </div>
 
@@ -42,6 +42,8 @@ A field guide to Sand AI’s audio-video models, community weights, LoRAs, promp
 - **Fewer denoising steps** · [DMD2 v3 and v4](#turbo) target the full 482B model. Check the layer exclusions before trying 720p.
 - **Reusable characters** · [RefMods](#refmods) save encoded references for repeated shots.
 - **Single-GPU experiments** · [SwiGLU-535](https://huggingface.co/mesmertech/MAGI-2-SwiGLU-535) allocates different bit widths to expert projections. [Atomic](https://github.com/AtomicBot-ai/ComfyUI-MAGI2-Atomic) groups expert work across clips.
+- **Smaller single-GPU build** · [SN-QTIP-LDLQ-258](https://huggingface.co/mesmertech/MAGI-2-SN-QTIP-LDLQ-258) is 144.8 GiB; the Wrapper reports 19m 30s for a 5-second 480p/25 fps clip on one RTX 5090. This is an upstream benchmark, not an independent result.
+- **Hardware coverage** · [MAGI-2-ComfyUI](https://github.com/alisson-anjos/MAGI-2-ComfyUI/blob/main/docs/YOUR_PC.md#amd-cards-experimental) adds basic experimental AMD/ROCm support, tested on an RX 6800 (16 GB) with QTIP-1.5-Mix.
 - **Serving** · [Cache-DiT and Sol-Attention](#inference) offer two ways to reduce the cost of long sequences.
 
 <a id="models"></a>
@@ -79,11 +81,12 @@ Sizes below describe files on disk. Account separately for runtime buffers, the 
 
 | Weights | Format / size | Loader and notes |
 |---|---|---|
-| [mesmertech INT8](https://huggingface.co/mesmertech/MAGI-2-INT8-ConvRot) | INT8 ConvRot · 485.84 GB | [Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper) · Largest of these five Mesmer builds. |
+| [mesmertech INT8](https://huggingface.co/mesmertech/MAGI-2-INT8-ConvRot) | INT8 ConvRot · 485.84 GB | [Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper) · Largest of the listed Mesmer builds. |
 | [mesmertech INT4](https://huggingface.co/mesmertech/MAGI-2-INT4-ConvRot) | INT4 ConvRot · 244.85 GB | [Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper) · Pick an INT4 graph. |
 | [mesmertech W4A8](https://huggingface.co/mesmertech/MAGI-2-W4A8-ConvRot) | W4A8 ConvRot · 274.98 GB | [Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper) · Four-bit weights with eight-bit activations. |
 | [mesmertech NVFP4](https://huggingface.co/mesmertech/MAGI-2-NVFP4) | NVFP4 · 272.25 GB | [Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper) · [SGLang settings](https://docs.sglang.io/cookbook/diffusion/SandAI/MAGI-2) |
 | [SwiGLU-535](https://huggingface.co/mesmertech/MAGI-2-SwiGLU-535) | ConvRot · 275.73 GB | [Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper) · Asymmetric gate and up projections. |
+| [SN-QTIP-LDLQ-258](https://huggingface.co/mesmertech/MAGI-2-SN-QTIP-LDLQ-258) | 2.31 bpp · 144.8 GiB | [Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper) · 482B; upstream 480p benchmark used one RTX 5090, NVMe and an 87.5 GiB host RAM limit. |
 | [RadixArk](https://huggingface.co/RadixArk/MAGI-2-INT4) | GPTQ INT4 | [SGLang](https://docs.sglang.io/cookbook/diffusion/SandAI/MAGI-2) · Use the revision and subdirectory pinned in the cookbook. |
 | [Alissonerdx](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI) | QTIP 2-bit · 128 GiB / QTIP-1.5-Mix · 105 GiB | [MAGI-2-ComfyUI](https://github.com/alisson-anjos/MAGI-2-ComfyUI) · Check the [hardware table](https://github.com/alisson-anjos/MAGI-2-ComfyUI/blob/main/docs/YOUR_PC.md) for RAM and disk needs. |
 | [Mamad8](https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit) | 1 / 2 / 4-bit experts | [Mamad](https://github.com/mamad8c/ComfyUI-MAGI2-Mamad) · Shares SSD reads across prompts. |
@@ -138,7 +141,7 @@ Use strength **1.0**, Euler, `magi2_shifted`, video shift **7**, audio shift **3
 | Project | Why use it |
 |---|---|
 | [alisson-anjos · MAGI-2-ComfyUI](https://github.com/alisson-anjos/MAGI-2-ComfyUI) | QTIP and W4A8 builds, DMD2 loader, reference inputs and a [prompt guide](https://github.com/alisson-anjos/MAGI-2-ComfyUI/blob/main/docs/PROMPTS.md). |
-| [mesmerlord · MAGI2Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper) | Streams weights from SSD. Choose the workflow for your exact format. [Single-GPU benchmarks](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper/blob/main/BENCHMARKS.md) |
+| [mesmerlord · MAGI2Wrapper](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper) | Streams weights from SSD; main supports SN-QTIP-LDLQ-258. Choose the model in a compatible workflow. [Single-GPU benchmarks](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper/blob/main/BENCHMARKS.md) |
 | [Hearmeman24 · HmAI](https://github.com/Hearmeman24/Magi2-ComfyUI-HmAI) | INT4 streaming and Triton kernels, with optional SageAttention. [Author’s measurements](https://github.com/Hearmeman24/Magi2-ComfyUI-HmAI#speed) |
 | [darkshark9 · darkshark MAGI2](https://github.com/darkshark9/ComfyUI-darkshark-MAGI2) | Templates for reference clips and stacking compatible 482B LoRAs. |
 | [ash-629 · R2V Boost](https://github.com/ash-629/ComfyUI-MAGI2-R2V-Boost) | Companion to Alisson’s nodes for multi-reference runs and Windows NVMe I/O. |
@@ -180,6 +183,7 @@ For R2V, assign roles **in group order**. A video and its soundtrack can share o
 | [vLLM-Omni](https://github.com/vllm-project/vllm-omni) · [MAGI-2 results](https://vllm.ai/blog/2026-12-29-magi2-day0) | Compare mixed references, first frames and text separately. Attention kernel speedups and full video latency are reported independently. |
 | [hibalos · Single-GPU bench](https://github.com/hibalos/magi2-single-gpu-bench) | Single-card experiments with hardware and operating system details. |
 | [SGLang + Miles](https://www.lmsys.org/blog/2026-12-29-magi-2-day0-support/) | Training resources covering per-expert LoRA and joint audio-video rollouts. |
+| [Wrapper multi-GPU branch](https://github.com/mesmerlord/ComfyUI-MAGI2Wrapper/tree/feat/multi-gpu-parallel) | Experimental 2/4/8 NVIDIA GPU inference on Linux, separate from `main`; check branch-specific format and memory guidance. |
 
 **Compare fairly.** Hold the same checkpoint, input order, duration, resolution, fps and seed. Report cold start and warm generation separately. Review a moving subject, fine textures, the exact spoken line and sound timing alongside the elapsed time.
 
